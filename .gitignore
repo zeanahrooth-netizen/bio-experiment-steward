@@ -2,6 +2,9 @@ __pycache__/
 *.py[cod]
 .venv/
 demo-experiment/
+data/
+results/
+logs/
 dist/
 *.zip
 .env
