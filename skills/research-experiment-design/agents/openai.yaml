@@ -1,0 +1,4 @@
+interface:
+  display_name: "最小实验设计"
+  short_description: "把研究问题转成有基线、无泄漏切分、失败判据和资源预算的最小实验计划"
+  default_prompt: "使用 $research-experiment-design，为当前研究问题制定能改变关键判断的最小实验计划。"

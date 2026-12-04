@@ -32,6 +32,7 @@ python scripts/experiment_ledger.py init --root /path/to/new-experiment
 python scripts/experiment_ledger.py record --root /path/to/experiment --out results/run/RUN_MANIFEST.json --input data/processed/input.tsv --output results/run/result.tsv --seed 101 --package scanpy --command "python scripts/stage.py"
 python scripts/experiment_ledger.py verify --root /path/to/experiment --manifest results/run/RUN_MANIFEST.json
 python scripts/geo_inventory.py GSE12345 --max-gb 2
+python scripts/cohort_overlap.py --left train.tsv --right test.tsv --left-id donor --right-id subject --left-namespace study-registry --right-namespace study-registry
 ```
 
 `init` 仅补齐缺失的目录和交接模板，不写 AGENTS.md、不覆盖现有文件，也不替你确定分析口径。`record` 流式计算显式指定文件的 SHA256，记录环境与命令，不执行命令；manifest 不得覆盖原始数据或任何现存文件。运行结束后再 record；用 `--elapsed-seconds` 记录实测耗时。
@@ -39,6 +40,8 @@ python scripts/geo_inventory.py GSE12345 --max-gb 2
 `verify` 核查文件哈希，退出 0 表示匹配、1 表示变化或缺失；不是科学有效性认证。重新运行的校验报告写到新路径，不修改被冻结的证据。
 
 `geo_inventory` 查询 `suppl/` 和 `matrix/` 两个目录，只读目录页，不下载表达文件。带单位大小是近似值，未知大小单列；超预算、部分查询失败和空目录不冒充成功。完整 CLI 用 `--help` 查看。
+
+`cohort_overlap` 只读两个 CSV/TSV（含 gzip），按明确指定的受试者 ID 和命名体系核查重叠，输出计数、不输出 ID。可用于外部队列或训练/测试集；不同命名体系不能直接相交，GSM 不等于患者编号。详见 [受试者核查边界](references/analysis-evidence.md#受试者重叠工具)。
 
 ## 可迁移性的边界
 

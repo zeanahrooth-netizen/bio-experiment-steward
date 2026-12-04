@@ -1,0 +1,4 @@
+interface:
+  display_name: "结果与主张核证"
+  short_description: "追溯原始结果逐条核对数字、比较条件与证据支持范围，保留缺证及阴性结果"
+  default_prompt: "使用 $research-evidence-audit，只读核对当前报告的关键数字与主张，逐条提供原始证据位置和判定。"
