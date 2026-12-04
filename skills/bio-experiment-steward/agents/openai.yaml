@@ -1,0 +1,4 @@
+interface:
+  display_name: "生信实验管家"
+  short_description: "提炼自实际项目的实验交接、数据对账、供体级验证和证据边界工作流"
+  default_prompt: "使用 $bio-experiment-steward 接续当前生信实验，先核查进度、数据口径与输入，再完成可复跑的阶段交付。"
